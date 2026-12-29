@@ -187,9 +187,14 @@ body.ended #sOutro .right .asset-img,body.ended #s4 .avatar .asset-img{animation
 #sOutro .intro{font-size:clamp(11px,1.25vw,15px);color:#bfdbfe;margin-top:12px;line-height:1.6;letter-spacing:.03em}
 #sOutro .tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
 #sOutro .tags span{border:1px solid rgba(147,197,253,.35);border-radius:20px;padding:5px 12px;font-size:12px;color:#bfdbfe}
-#sOutro .repo{margin-top:20px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(59,130,246,.45);
+#sOutro .qrow{margin-top:18px;display:flex;align-items:center;gap:14px}
+#sOutro .repo{margin-top:0;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(59,130,246,.45);
   background:rgba(13,20,36,.9);border-radius:10px;padding:10px 16px;font-family:ui-monospace,monospace;font-size:13px}
 #sOutro .repo b{color:#93c5fd;font-weight:600}
+#sOutro .qrbox{width:98px;height:98px;background:#fff;border-radius:8px;padding:5px;flex:none;
+  box-shadow:0 6px 22px rgba(0,0,0,.45)}
+#sOutro .qr-img{width:100%;height:100%;display:block;image-rendering:pixelated}
+#sOutro .qrtip{font-size:12px;color:#93c5fd;line-height:1.6;letter-spacing:.08em}
 #sOutro .right{position:absolute;right:0;top:0;height:100%;width:48%;
   display:flex;align-items:center;justify-content:center;perspective:900px;overflow:hidden}
 #sOutro .right svg,#sOutro .right .asset-img{position:relative;inset:auto;height:100%;width:100%;object-fit:cover;
@@ -262,11 +267,19 @@ legend{font-size:12px;color:#93c5fd;padding:0 6px}
 .rec-status.ok{color:#86efac}
 .rec-status.err{color:#fca5a5}
 
+/* 网站底部二维码 */
+.site-footer{margin-top:14px;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.site-footer .fqr{width:92px;height:92px;background:#fff;border-radius:8px;padding:5px;flex:none;image-rendering:pixelated}
+.site-footer b{font-size:13px;color:#93c5fd}
+.site-footer a{font-size:12px;color:var(--muted);word-break:break-all;text-decoration:none}
+.site-footer a:hover{color:#93c5fd}
+
 /* 录制模式：仅保留纯净 16:9 画面，避免把按钮与面板录进视频 */
 body.recording{justify-content:center;padding:0;background:#000}
 body.recording .wrap{width:min(100vw,calc(100vh * 16 / 9));max-width:none}
 body.recording .top,body.recording .controls,body.recording .editor,
-body.recording .note,body.recording .export-panel{display:none!important}
+body.recording .note,body.recording .export-panel,body.recording .site-footer{display:none!important}
 body.recording .stage{border:0;border-radius:0;box-shadow:none;width:100%}
 </style>
 </head>
@@ -338,7 +351,11 @@ body.recording .stage{border:0;border-radius:0;box-shadow:none;width:100%}
         <div class="slogan" id="outroSlogan"></div>
         <div class="intro" id="outroIntro"></div>
         <div class="tags" id="outroTags"></div>
-        <div class="repo"><span>▶</span><span id="outroRepo"></span></div>
+        <div class="qrow">
+          <div class="repo"><span>▶</span><span id="outroRepo"></span></div>
+          <div class="qrbox"><img class="qr-img" id="outroQr" src="assets/qrcode.png" alt="扫码访问在线简历"></div>
+          <div class="qrtip">扫码打开<br>在线简历</div>
+        </div>
       </div>
       <div class="right" id="outroChar"></div>
     </div>
@@ -395,6 +412,11 @@ body.recording .stage{border:0;border-radius:0;box-shadow:none;width:100%}
       <button id="closeExportBtn">关闭</button>
     </div>
     <div class="rec-status" id="recStatus"></div>
+  </div>
+
+  <div class="site-footer" id="siteFooter">
+    <img class="fqr" src="assets/qrcode.png" alt="扫码访问在线简历">
+    <div><b>扫码访问在线简历</b><br><a href="https://gzslqw.github.io/restart-resume/" target="_blank" rel="noopener">https://gzslqw.github.io/restart-resume/</a></div>
   </div>
 
   <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
@@ -483,6 +505,7 @@ const DEFAULT_CONFIG = {
     turnaround: "assets/角色三视图.png",
     hero: "assets/角色定妆.png",
     revealVideo: "assets/角色显形.mp4",
+    qrcode: "assets/qrcode.png",
     works: [
       { image: "assets/产品广告大片.png", video: "assets/产品广告视频.mp4" },
       { image: "assets/店铺运营大片.png", video: "assets/食物热气.mp4" },
@@ -817,6 +840,8 @@ function applyConfig(cfg){
   document.getElementById('outroIntro').textContent=`${p.nickname} · ${p.gender} · ${p.age} · ${p.degree} · ${p.major} ｜ ${p.skills}`;
   document.getElementById('outroTags').innerHTML=(CFG.outro.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
   document.getElementById('outroRepo').innerHTML='github.com/<b>'+esc(p.githubPath)+'</b>';
+  document.getElementById('outroQr').src=A.qrcode||'assets/qrcode.png';
+  document.getElementById('siteFooter').querySelector('.fqr').src=A.qrcode||'assets/qrcode.png';
   buildTimeline();render(0);
 }
 
@@ -825,7 +850,7 @@ const BLOBS={};
 const setByPath=(obj,path,val)=>{const a=path.split('.');let o=obj;for(let i=0;i<a.length-1;i++){if(!o[a[i]])o[a[i]]={};o=o[a[i]];}o[a[a.length-1]]=val;};
 const cleanBlobPaths=o=>{
   const c=clone(o),A=c.assets||{};
-  for(const k of ['turnaround','hero','revealVideo'])if(String(A[k]||'').startsWith('blob:'))A[k]='';
+  for(const k of ['turnaround','hero','revealVideo','qrcode'])if(String(A[k]||'').startsWith('blob:'))A[k]='';
   (A.works||[]).forEach(w=>{for(const k of ['image','video'])if(String(w[k]||'').startsWith('blob:'))w[k]='';});
   return c;
 };
@@ -872,6 +897,7 @@ function renderEditor(){
     ${fu('assets.turnaround','角色三视图图片',A.turnaround||'','image/*')}
     ${fu('assets.hero','角色定妆图片',A.hero||'','image/*')}
     ${fu('assets.revealVideo','角色显形视频（MP4/WebM）',A.revealVideo||'','video/*')}
+    ${fu('assets.qrcode','在线简历二维码图片（对应发布链接）',A.qrcode||'','image/*')}
   </div></fieldset>`;
   html+=`<fieldset><legend>提效方法与落版</legend><div class="gridform">
     ${f('method.k','方法标识',m.k)}${f('method.title','方法标题',m.title)}
