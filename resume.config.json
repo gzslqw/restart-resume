@@ -120,6 +120,7 @@
     "turnaround": "assets/角色三视图.png",
     "hero": "assets/角色定妆.png",
     "revealVideo": "assets/角色显形.mp4",
+    "qrcode": "assets/qrcode.png",
     "works": [
       {
         "image": "assets/产品广告大片.png",
