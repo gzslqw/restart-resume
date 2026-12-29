@@ -494,7 +494,7 @@ body.recording .stage{position:fixed;left:0;top:0;border:0;border-radius:0;box-s
 
   <div class="site-footer" id="siteFooter">
     <img class="fqr" src="assets/qrcode.png" alt="扫码访问在线简历">
-    <div><b>扫码访问在线简历</b><br><a href="https://gzslqw.github.io/restart-resume/" target="_blank" rel="noopener">https://gzslqw.github.io/restart-resume/</a></div>
+    <div><b>扫码访问在线简历</b><br><a href="https://gzslqw.github.io/restart-resume-hr/" target="_blank" rel="noopener">https://gzslqw.github.io/restart-resume-hr/</a></div>
   </div>
 
   <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
@@ -512,7 +512,8 @@ const DEFAULT_CONFIG = {
     degree: "本科",
     major: "计算机",
     skills: "小程序 · 视频剪辑 · AI 工作流",
-    githubPath: "gzslqw/restart-resume"
+    githubPath: "gzslqw/restart-resume",
+    resumeUrl: "https://gzslqw.github.io/restart-resume-hr/"
   },
   character: {
     prompt: "3D cartoon male creative technologist, navy hoodie and amber cap, round glasses, clapperboard badge, front / side / back turnaround, character lock",
@@ -593,7 +594,7 @@ const DEFAULT_CONFIG = {
   }
 };
 
-const STORE_KEY = 'video_resume_config_v6';
+const STORE_KEY = 'video_resume_config_v7';
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
@@ -919,8 +920,12 @@ function applyConfig(cfg){
   document.getElementById('outroSlogan').textContent=CFG.outro.slogan;
   document.getElementById('outroIntro').textContent=`${p.nickname} · ${p.gender} · ${p.age} · ${p.degree} · ${p.major} ｜ ${p.skills}`;
   document.getElementById('outroTags').innerHTML=(CFG.outro.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('');
-  document.getElementById('outroRepo').innerHTML='github.com/<b>'+esc(p.githubPath)+'</b>';
+  const rurl=String(p.resumeUrl||'https://gzslqw.github.io/restart-resume-hr/').replace(/^https?:\/\//,'');
+  document.getElementById('outroRepo').innerHTML='<b>'+esc(rurl)+'</b>';
   document.getElementById('outroQr').src=A.qrcode||'assets/qrcode.png';
+  const fl=document.getElementById('siteFooter').querySelector('a');
+  fl.href=p.resumeUrl||'https://gzslqw.github.io/restart-resume-hr/';
+  fl.textContent=p.resumeUrl||'https://gzslqw.github.io/restart-resume-hr/';
   document.getElementById('siteFooter').querySelector('.fqr').src=A.qrcode||'assets/qrcode.png';
   buildTimeline();render(0);
 }
@@ -946,7 +951,7 @@ function renderEditor(){
   let html=`<fieldset><legend>基本信息</legend><div class="gridform">
     ${f('profile.nickname','昵称',p.nickname)}${f('profile.gender','性别',p.gender)}${f('profile.age','年龄',p.age)}
     ${f('profile.degree','学历',p.degree)}${f('profile.major','专业',p.major)}
-    ${f('profile.skills','核心能力',p.skills)}${f('profile.githubPath','GitHub 路径（用户名/仓库名）',p.githubPath)}
+    ${f('profile.skills','核心能力',p.skills)}${f('profile.githubPath','GitHub 路径（用户名/仓库名）',p.githubPath)}${f('profile.resumeUrl','在线简历访问链接（二维码对应）',p.resumeUrl)}
   </div></fieldset>`;
   html+=`<fieldset><legend>3D 卡通角色设定</legend><div class="gridform">
     ${t('character.prompt','角色提示词（支持 key: value 多行）',c.prompt)}
