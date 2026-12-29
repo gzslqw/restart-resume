@@ -275,6 +275,78 @@ legend{font-size:12px;color:#93c5fd;padding:0 6px}
 .site-footer a{font-size:12px;color:var(--muted);word-break:break-all;text-decoration:none}
 .site-footer a:hover{color:#93c5fd}
 
+/* ---------- 手机自适应 ---------- */
+@media (max-width:720px){
+  body{padding:0;align-items:stretch}
+  .wrap{width:100%}
+  .top{padding:10px 10px 6px;margin-bottom:0;gap:8px}
+  .top h1{font-size:13px}
+  .top .sub{display:none}
+  .actions{gap:5px}
+  .actions button,.actions .dlbtn{padding:5px 8px;font-size:11px}
+  .stage{width:100%;aspect-ratio:16/10;border:0;border-radius:0;box-shadow:none}
+  .hud{left:8px;right:8px;top:6px;font-size:9px}
+  .hud .tag,.hud .tc{padding:2px 6px;font-size:9px}
+  .controls{margin:0;border-radius:0;border-left:0;border-right:0;padding:8px 10px;gap:6px}
+  .controls>button{padding:5px 8px;font-size:11px}
+  .timeline{min-width:100%;order:3;gap:6px}
+  .timeline .tm{font-size:10px}
+  .shots{order:4;gap:4px}
+  .shots button{padding:3px 6px;font-size:10px}
+  .note{margin:8px 10px;font-size:10px}
+  .editor,.export-panel{margin:8px;border-radius:10px;padding:12px}
+  .site-footer{margin:8px;border-radius:10px;padding:10px;gap:10px}
+  .site-footer .fqr{width:62px;height:62px}
+  .site-footer b{font-size:12px}
+  .site-footer a{font-size:10px}
+  #s1 .box{left:5%;width:90%}
+  #s1 .code{font-size:11px;line-height:1.7;min-height:5em}
+  #s1 .kicker{font-size:9px;margin-bottom:6px;letter-spacing:.12em}
+  #s2 .head .t1{font-size:15px}
+  #s2 .head .t2{font-size:9px}
+  #s2 .lbl{font-size:8px;bottom:4px}
+  #s2 .lock{font-size:8px;padding:3px 6px;right:4%}
+  #s3 .cap{font-size:9px}
+  #s4 .avatar{width:40%}
+  #s4 .info{left:42%;right:3%;gap:5px}
+  #s4 .card{padding:5px 8px;border-left-width:2px;border-radius:6px}
+  #s4 .card .k{font-size:7px;margin-bottom:1px;letter-spacing:.1em}
+  #s4 .card .v{font-size:12px}
+  #s4 .card .v small{font-size:9px;margin-left:4px}
+  #s5 .part{font-size:9px}
+  #s5 .big{font-size:clamp(13px,3.6vw,20px);margin:4px 0 8px}
+  #s5 .lst{font-size:9px}
+  #s5 .line{margin-top:10px}
+  .wcard{padding:9% 4% 2%;gap:1%}
+  .wcard .wh .idx{font-size:7px}
+  .wcard .wh .title{font-size:11px;flex:1}
+  .wcard .wh .meta{font-size:7px}
+  .film .caption{font-size:11px;bottom:10%}
+  .film .badge{font-size:8px;padding:2px 5px}
+  .prompt-strip{height:25%;padding:5px 8px;gap:1px}
+  .prompt-strip .pl{font-size:8px}
+  .prompt-strip .pt{font-size:9px}
+  .prompt-strip .pc{font-size:8px}
+  #sMethod .k{font-size:9px;top:12%}
+  #sMethod .t{font-size:14px;top:20%}
+  #sMethod .cols{top:36%;gap:1%}
+  #sMethod .col{padding:7px}
+  #sMethod .col .n{font-size:8px}
+  #sMethod .col .h{font-size:11px;margin:3px 0}
+  #sMethod .col .d{font-size:8px;line-height:1.35}
+  #sOutro .left{left:4%;width:55%}
+  #sOutro .name{font-size:clamp(20px,6vw,34px)}
+  #sOutro .slogan{font-size:clamp(11px,3vw,16px);margin-top:6px}
+  #sOutro .intro{font-size:8px;margin-top:6px;line-height:1.4}
+  #sOutro .tags{margin-top:8px;gap:4px}
+  #sOutro .tags span{font-size:8px;padding:2px 6px}
+  #sOutro .qrow{margin-top:8px;gap:6px;flex-wrap:nowrap}
+  #sOutro .repo{font-size:7px;padding:4px 6px;gap:4px;white-space:nowrap}
+  #sOutro .qrbox{width:46px;height:46px;padding:2px;border-radius:4px}
+  #sOutro .qrtip{display:none}
+  #sOutro .right{width:46%}
+}
+
 /* 录制模式：仅保留纯净 16:9 画面，避免把按钮与面板录进视频 */
 body.recording{justify-content:center;padding:0;background:#000}
 body.recording .wrap{width:min(100vw,calc(100vh * 16 / 9));max-width:none}
