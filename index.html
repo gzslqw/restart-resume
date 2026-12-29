@@ -44,7 +44,9 @@ a.dlbtn:hover{background:#0d9488}
 
 /* S1 */
 #s1 .box{position:absolute;left:7%;top:50%;transform:translateY(-50%);width:86%}
-#s1 .kicker{font-size:12px;color:var(--cyan);letter-spacing:.22em;margin-bottom:14px}
+#s1 .kicker{font-size:12px;color:var(--cyan);letter-spacing:.22em;margin-bottom:10px}
+#s1 .lead{font-size:clamp(22px,3.2vw,40px);font-weight:700;letter-spacing:.06em;
+  color:#eaf1ff;margin-bottom:14px;opacity:0;transform:translateY(10px)}
 #s1 .code{font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.6vw,19px);
   line-height:1.9;color:#cbd9f5;white-space:pre-wrap;min-height:6.4em}
 #s1 .kw{color:#60a5fa}#s1 .str{color:#fbbf24}#s1 .cm{color:#64748b}
@@ -300,6 +302,7 @@ legend{font-size:12px;color:#93c5fd;padding:0 6px}
   .site-footer b{font-size:12px}
   .site-footer a{font-size:10px}
   #s1 .box{left:5%;width:90%}
+  #s1 .lead{font-size:clamp(16px,4.5vw,24px);margin-bottom:7px}
   #s1 .code{font-size:11px;line-height:1.7;min-height:5em}
   #s1 .kicker{font-size:9px;margin-bottom:6px;letter-spacing:.12em}
   #s2 .head .t1{font-size:15px}
@@ -377,7 +380,8 @@ body.recording .stage{border:0;border-radius:0;box-shadow:none;width:100%}
     <div class="grid"></div>
 
     <div class="scene" id="s1"><div class="box">
-      <div class="kicker">01 / PROMPT INPUT · 从一个想法开始</div>
+      <div class="kicker">01 / PROMPT INPUT</div>
+      <div class="lead" id="s1Lead">从一个想法开始</div>
       <div class="code" id="promptCode"></div><div class="bar" id="promptBar"></div>
     </div></div>
 
@@ -798,7 +802,9 @@ function render(t){
   document.getElementById('seekLabel').textContent=t.toFixed(2)+'s';
 
   if(t<3){
-    const p=clamp((t-.1)/2.7,0,1),caret=(Math.sin(t*10)>0||p<1)?'<span class="caret"></span>':'';
+    const lp=clamp(t/.35,0,1),lead=document.getElementById('s1Lead');
+    lead.style.opacity=lp;lead.style.transform=`translateY(${(1-ease(lp))*10}px)`;
+    const p=clamp((t-.55)/2.25,0,1),caret=(Math.sin(t*10)>0||p<1)?'<span class="caret"></span>':'';
     document.getElementById('promptCode').innerHTML=typedHTML(promptRaw,Math.floor(p*plain.length))+caret;
     document.getElementById('promptBar').style.width=(p*100)+'%';
   }
