@@ -1,0 +1,142 @@
+{
+  "profile": {
+    "nickname": "Restart",
+    "gender": "男",
+    "age": "41 岁",
+    "degree": "本科",
+    "major": "计算机",
+    "skills": "小程序 · 视频剪辑 · AI 工作流",
+    "githubPath": "gzslqw/restart-resume"
+  },
+  "character": {
+    "prompt": "3D cartoon male creative technologist, navy hoodie and amber cap, round glasses, clapperboard badge, front / side / back turnaround, character lock",
+    "capColor": "#fbbf24",
+    "hoodieColor": "#2b5bd6",
+    "backText": "RESTART",
+    "turnaroundTitle": "CHARACTER TURNAROUND"
+  },
+  "bridge": {
+    "part": "PART 02 · SELECTED WORKS",
+    "headline": "从一个想法，\n到能成交的成片，\n您需要的是创意，\n而不是工具。",
+    "list": "产品广告　·　店铺运营视频　·　AI 漫剧　·　小程序矩阵"
+  },
+  "works": [
+    {
+      "index": "WORK 01 / COMMERCIAL",
+      "category": "产品广告",
+      "title": "产品广告 · 旗舰折叠屏《折叠之间》",
+      "duration": "15s",
+      "aspect": "16:9",
+      "art": "commercial",
+      "badge": "PRODUCT FILM · 4K",
+      "caption": "折叠之间，见格局",
+      "promptEn": "cinematic product commercial, foldable flagship phone, volumetric light beam, slow dolly-in, dark studio, 35mm anamorphic, subtle lens flare, 4K --ar 16:9",
+      "promptCn": "深色影棚旗舰折叠屏产品大片，体积光束，缓慢推镜，35mm 变形宽银幕，商业级调色",
+      "workflow": "光影：体积光束 + 慢推镜 + 35mm 变形宽银幕 · 可灵 / 即梦图生视频",
+      "weight": 1
+    },
+    {
+      "index": "WORK 02 / LOCAL LIFE",
+      "category": "店铺运营视频",
+      "title": "店铺运营视频 · 餐饮爆款《一锅烟火》",
+      "duration": "20s",
+      "aspect": "9:16",
+      "art": "shop",
+      "badge": "STORE OPS · VERTICAL",
+      "caption": "一条视频，带火一家店",
+      "metrics": "团购核销 +38%｜到店转化 ↑",
+      "promptEn": "warm documentary food film, steam rising from signature dish, bustling local restaurant, gimbal push-in, golden hour window light, appetizing grade --ar 9:16",
+      "promptCn": "烟火气餐饮门店爆款短视频，招牌菜热气升腾，稳定器前推，黄金时段窗光，食欲感调色",
+      "workflow": "运镜：手持稳定器前推 + 黄金时段窗光 + 食欲调色 · 团购转化导向",
+      "weight": 1
+    },
+    {
+      "index": "WORK 03 / AI DRAMA",
+      "category": "AI 漫剧",
+      "title": "AI 漫剧 · 角色一致性连续叙事《山月》",
+      "duration": "45s",
+      "aspect": "16:9",
+      "art": "drama",
+      "badge": "AI SHORT DRAMA · LOCK",
+      "caption": "同一个角色，演完一整集",
+      "promptEn": "AI short drama, consistent character turnaround lock, fantasy costume, moonlit mountain duel, 9-grid storyboard, Kling image-to-video, 24fps --ar 16:9",
+      "promptCn": "AI 漫剧古风连续叙事，三视图锁定角色一致性，月夜山峦对峙，9 宫格分镜，图生视频",
+      "workflow": "工作流：三视图锁角 → 9 宫格分镜 → 图生视频 → 配音字幕一键成片",
+      "weight": 1
+    },
+    {
+      "index": "WORK 04 / MINI PROGRAM",
+      "category": "小程序",
+      "title": "小程序矩阵 · 点餐 / 团购 / 收银一体化",
+      "duration": "多端商用",
+      "aspect": "—",
+      "art": "mini",
+      "badge": "WECHAT MINI PROGRAM",
+      "caption": "小程序 × 内容，打通生意闭环",
+      "promptEn": "wechat mini program suite, food ordering + group buy + cashier dashboard, clean UI, modular cloud architecture, AI-assisted delivery",
+      "promptCn": "点餐 / 团购 / 收银一体化小程序矩阵，云开发多端复用，AI 辅助编码与提效",
+      "workflow": "技术：云开发 · 多端复用 · AI 辅助编码与提效 · 收银与团购审核闭环",
+      "weight": 0.75
+    }
+  ],
+  "method": {
+    "k": "05 / ALL IN AI · 提效产出",
+    "title": "把「想法 → 成片」压缩成一条流水线",
+    "items": [
+      {
+        "no": "01 / SCRIPT",
+        "title": "提示词与分镜",
+        "desc": "角色三视图锁一致性，9 宫格分镜控制叙事节奏"
+      },
+      {
+        "no": "02 / PRODUCE",
+        "title": "图生视频与剪辑",
+        "desc": "镜头生成、卡点节拍、调色字幕，批量产出成片"
+      },
+      {
+        "no": "03 / DELIVER",
+        "title": "小程序与运营闭环",
+        "desc": "小程序承接流量，运营视频带动到店与核销转化"
+      }
+    ]
+  },
+  "outro": {
+    "slogan": "ALL IN AI · 提效产出",
+    "tags": [
+      "小程序",
+      "视频剪辑",
+      "产品广告",
+      "店铺运营",
+      "AI 漫剧"
+    ]
+  },
+  "timing": {
+    "total": 48,
+    "p1": 20,
+    "method": 2,
+    "outro": 2.5
+  },
+  "assets": {
+    "turnaround": "assets/角色三视图.png",
+    "hero": "assets/角色定妆.png",
+    "revealVideo": "assets/角色显形.mp4",
+    "works": [
+      {
+        "image": "assets/产品广告大片.png",
+        "video": "assets/产品广告视频.mp4"
+      },
+      {
+        "image": "assets/店铺运营大片.png",
+        "video": "assets/食物热气.mp4"
+      },
+      {
+        "image": "assets/AI漫剧大片.png",
+        "video": "assets/漫剧拔剑.mp4"
+      },
+      {
+        "image": "assets/小程序矩阵.png",
+        "video": "assets/商家管店.mp4"
+      }
+    ]
+  }
+}
